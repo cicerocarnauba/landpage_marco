@@ -1,6 +1,6 @@
-# Metria
+# Marco
 
-Landing page do aplicativo de medição de obras, com demonstração interativa de registro e sincronização.
+Landing page do Marco, startup de aplicativos para construção civil, e página do Metria, com instruções de uso e demonstração interativa de medição e sincronização.
 
 ## Rodar localmente
 
@@ -11,20 +11,23 @@ python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Abra [a página local](http://127.0.0.1:8000/). Depois de editar os arquivos em `src/`, execute o build novamente e atualize o navegador.
+Abra [a página inicial](http://127.0.0.1:8000/) ou [a demonstração do Metria](http://127.0.0.1:8000/Metria.html#demo). Depois de editar os arquivos em `src/`, execute o build novamente e atualize o navegador.
 
 ## Onde editar
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `src/index.html` | Estrutura do documento e ordem das seções |
+| `src/index.html` | Página inicial da startup |
+| `src/metria.html` | Página do Metria |
 | `src/components/` | Cabeçalho com navegação, rodapé e ícones |
 | `src/sections/` | Conteúdo de cada seção, incluindo a demonstração |
-| `src/assets/css/` | Estilos globais, navegação e layout das seções |
+| `src/assets/css/base.css` | Estilos e navegação compartilhados |
+| `src/assets/css/marco.css` | Identidade institucional do Marco, com cor base `#037580` |
+| `src/assets/css/sections.css` | Layout da página e da demonstração do Metria |
 | `src/assets/js/` | Cálculo da medição, fila simulada e indicação da seção atual |
-| `src/assets/img/` | Logotipo do Metria |
+| `src/assets/img/` | Logotipos do Marco e do Metria |
 
-O build reúne os fragmentos HTML e copia os recursos para `dist/`. A entrada principal é `dist/index.html`. O nome antigo, `Metria.html`, também é gerado para preservar links existentes.
+O build reúne os fragmentos HTML e copia os recursos para `dist/`. A página inicial fica em `dist/index.html` e o produto continua no endereço `Metria.html`.
 
 ## Publicar no GitHub Pages
 
