@@ -36,20 +36,24 @@
     selectTab(tabs[0]);
     tabs[0].focus();
   });
-  start.hidden = false;
-  function beginDemo() {
+  function showDemo() {
     session.hidden = false;
     start.hidden = true;
     heroStart.textContent = 'Voltar à demonstração';
+  }
+  start.hidden = false;
+  if (location.hash === '#demo' || location.hash === '#demo-phone') showDemo();
+
+  function beginDemo() {
+    showDemo();
     phone.focus({ preventScroll: true });
     session.scrollIntoView({ block: 'start' });
   }
   start.addEventListener('click', beginDemo);
-  heroStart.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== '#demo') location.hash = 'demo';
-    beginDemo();
+  document.querySelectorAll('a[href="#demo"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) showDemo();
+    });
   });
   const hint = document.getElementById('hint');
   const previous = 80;
@@ -173,8 +177,8 @@
     updateSync();
     start.hidden = false;
     heroStart.textContent = heroStartLabel;
-    start.focus({ preventScroll: true });
     session.hidden = true;
-    start.scrollIntoView({ block: 'center' });
+    start.focus({ preventScroll: true });
+    start.scrollIntoView({ block: 'nearest' });
   });
 })();
