@@ -17,6 +17,7 @@ def build():
     }
     assets = {
         "base_css": "assets/css/base.css",
+        "marco_css": "assets/css/marco.css",
         "sections_css": "assets/css/sections.css",
         "navigation_js": "assets/js/navigation.js",
         "demo_js": "assets/js/demo.js",
@@ -24,13 +25,13 @@ def build():
     for name, path in assets.items():
         version = sha256((SOURCE / path).read_bytes()).hexdigest()[:12]
         fragments[name] = f"{path}?v={version}"
-    template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
-    page = template.substitute(fragments)
+
     OUTPUT.mkdir(exist_ok=True)
     copytree(SOURCE / "assets", OUTPUT / "assets", dirs_exist_ok=True)
-    (OUTPUT / "index.html").write_text(page, encoding="utf-8")
-    # O endereço anterior continua aceitando links com âncoras.
-    (OUTPUT / "Metria.html").write_text(page, encoding="utf-8")
+
+    for source_name, output_name in (("index.html", "index.html"), ("metria.html", "Metria.html")):
+        template = Template((SOURCE / source_name).read_text(encoding="utf-8"))
+        (OUTPUT / output_name).write_text(template.substitute(fragments), encoding="utf-8")
 
 
 if __name__ == "__main__":

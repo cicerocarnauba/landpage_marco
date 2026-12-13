@@ -1,0 +1,442 @@
+:root {
+  --font: Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --paper: #d1e6df;
+  --line: #a0c4ba;
+  --petrol: #037580;
+  --navy: #103438;
+  --muted: #3d5b5e;
+  --marco-deep: #00464e;
+  --marco-accent: #a6e7db;
+  --marco-night: #073a40;
+  --marco-on-dark: #edf7f2;
+  --marco-on-dark-muted: #c5dfd9;
+  --marco-on-dark-line: #2f6263;
+  --marco-card: #e0eee8;
+  --dock-background: var(--marco-night);
+  --dock-line: var(--marco-on-dark-line);
+}
+
+.wrap {
+  max-width: 1280px;
+}
+
+.top,
+.marco-hero,
+.site-footer {
+  background: var(--marco-night);
+  color: var(--marco-on-dark);
+}
+
+.top {
+  border-bottom-color: var(--marco-on-dark-line);
+}
+
+.marco-hero {
+  --hero-junction: clamp(32px, 5vw, 72px);
+  position: relative;
+}
+
+.marco-hero::before,
+.marco-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--hero-junction);
+  pointer-events: none;
+}
+
+.marco-hero::before {
+  background: var(--petrol);
+  clip-path: polygon(0 52%, 26% 52%, 46% 58%, 63% 7%, 79% 42%, 100% 0, 100% 100%, 0 100%);
+  clip-path: shape(
+    from 0 52%, line to 26% 52%,
+    curve to 46% 58% with 35% 52% / 37% 58%,
+    curve to 63% 7% with 53% 58% / 56% 7%,
+    curve to 79% 42% with 69% 7% / 72% 42%,
+    curve to 100% 0 with 88% 42% / 94% 14%,
+    line to 100% 100%, line to 0 100%, close
+  );
+}
+
+.marco-hero::after {
+  inset-block-end: -2px;
+  height: calc(var(--hero-junction) + 2px);
+  background: var(--paper);
+  clip-path: polygon(0 52%, 26% 52%, 46% 78%, 63% 25%, 79% 61%, 100% 0, 100% 100%, 0 100%);
+  clip-path: shape(
+    from 0 52%, line to 26% 52%,
+    curve to 46% 78% with 35% 52% / 37% 78%,
+    curve to 63% 25% with 53% 78% / 56% 25%,
+    curve to 79% 61% with 69% 25% / 72% 61%,
+    curve to 100% 0 with 88% 61% / 94% 20%,
+    line to 100% 100%, line to 0 100%, close
+  );
+}
+
+.brand {
+  color: var(--marco-on-dark);
+  font-weight: 800;
+}
+
+.brand img {
+  filter: brightness(0) invert(1);
+}
+
+.nav-links a {
+  color: var(--marco-on-dark-muted);
+}
+
+.nav-links a[aria-current="location"] {
+  color: var(--marco-on-dark);
+  background: var(--marco-on-dark-line);
+}
+
+@media (hover: hover) {
+  .nav-links a:hover {
+    color: var(--marco-on-dark);
+    background: var(--marco-on-dark-line);
+  }
+}
+
+.top :focus-visible,
+.marco-hero :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--marco-accent);
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--marco-deep);
+  border-color: var(--marco-deep);
+}
+
+.marco-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 88px);
+  padding-block-start: clamp(36px, 6.25vw, 96px);
+  padding-block-end: max(clamp(36px, 6.25vw, 96px), calc(var(--hero-junction) + 12px));
+}
+
+.marco-hero h1 {
+  font-size: clamp(2.125rem, 5vw, 4.5rem);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.marco-hero h1 em {
+  display: block;
+  color: var(--marco-accent);
+  font-style: normal;
+}
+
+.marco-hero p,
+.marco-product p {
+  max-width: 52ch;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.marco-hero p {
+  color: var(--marco-on-dark-muted);
+}
+
+.marco-hero .btn-primary {
+  background: var(--marco-accent);
+  border-color: var(--marco-accent);
+  color: var(--marco-night);
+}
+
+.marco-hero .btn-primary:hover {
+  background: var(--marco-on-dark);
+  border-color: var(--marco-on-dark);
+}
+
+.marco-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 28px;
+}
+
+.marco-hero .btn-outline-light {
+  color: var(--marco-accent);
+  border-color: var(--marco-accent);
+}
+
+.marco-hero .btn-outline-light:hover {
+  background: var(--marco-on-dark-line);
+}
+
+.marco-hero-art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--marco-deep), var(--petrol));
+}
+
+.marco-hero-art::before,
+.marco-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.marco-hero-art::before {
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(166, 231, 219, 0.17) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(166, 231, 219, 0.17) 1px, transparent 1px);
+  background-position: center;
+  background-size: 44px 44px;
+}
+
+.marco-hero-art::after {
+  background: var(--marco-accent);
+  mask: url("../img/marco.png") center / auto 105% no-repeat;
+}
+
+.marco-section {
+  padding-block: clamp(44px, 6vw, 84px);
+}
+
+.marco-section h2 {
+  position: relative;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.marco-section:focus-visible {
+  outline: none;
+}
+
+.marco-team:focus-visible h2::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-start: calc(50% - 20px);
+  width: 40px;
+  border-block-start: 3px solid var(--marco-deep);
+}
+
+.marco-catalog {
+  text-align: center;
+}
+
+.marco-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
+  align-items: center;
+  max-inline-size: 56rem;
+  gap: 16px 32px;
+  margin: 24px auto 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--marco-card);
+  text-align: left;
+}
+
+.marco-product h3 {
+  font-size: clamp(1.625rem, 3.4vw, 2.625rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.marco-product h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.marco-product h3 a:hover {
+  color: var(--petrol);
+}
+
+.marco-product h3 img {
+  flex: none;
+}
+
+.marco-product p {
+  margin-top: 12px;
+}
+
+.marco-product .marco-actions {
+  display: grid;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+}
+
+.marco-team {
+  padding-block-start: clamp(20px, 3vw, 36px);
+  text-align: center;
+}
+
+.marco-people {
+  --people-gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--people-gap);
+  max-inline-size: 56rem;
+  margin: 32px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marco-people li {
+  flex: 0 0 calc((100% - 2 * var(--people-gap)) / 3);
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.marco-people h3 {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.marco-people a,
+.marco-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--marco-deep);
+  font-weight: 700;
+  text-underline-offset: 0.19em;
+}
+
+.marco-people a {
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.marco-footer-links a {
+  gap: 8px;
+  color: var(--marco-on-dark-muted);
+  text-decoration: none;
+}
+
+.marco-footer-links svg {
+  flex: none;
+}
+
+.marco-footer-links a:hover {
+  color: var(--marco-accent);
+  text-decoration: underline;
+}
+
+.marco-people a .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.site-footer {
+  padding-block: clamp(24px, 4vw, 48px);
+}
+
+.marco-footer-links {
+  display: grid;
+  justify-items: start;
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.foot .brand {
+  justify-self: start;
+  min-height: 48px;
+  font-size: 1.375rem;
+}
+
+@media (max-width: 600px) {
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 48rem) {
+  .marco-people li {
+    flex-basis: calc((100% - var(--people-gap)) / 2);
+  }
+}
+
+@media (max-width: 32rem) {
+  .marco-people li {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .marco-hero {
+    --hero-junction: 0px;
+  }
+
+  .marco-hero::before,
+  .marco-hero::after {
+    content: none;
+  }
+
+  .marco-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marco-hero h1 {
+    font-size: clamp(2.125rem, 7.2vw, 3.75rem);
+  }
+
+  .marco-hero-art {
+    grid-row: 1;
+    aspect-ratio: 2.25 / 1;
+  }
+}
+
+@media (max-width: 540px) {
+  .marco-product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marco-product .marco-actions {
+    justify-self: center;
+    width: min(100%, 16rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .marco-hero h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .marco-actions .btn {
+    flex: 1 1 100%;
+    padding-inline: 12px;
+  }
+}
