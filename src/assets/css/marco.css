@@ -212,7 +212,6 @@
 }
 
 .marco-section h2 {
-  position: relative;
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 800;
   line-height: 1.12;
@@ -221,15 +220,6 @@
 
 .marco-section:focus-visible {
   outline: none;
-}
-
-.marco-team:focus-visible h2::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -10px;
-  inset-inline-start: calc(50% - 20px);
-  width: 40px;
-  border-block-start: 3px solid var(--marco-deep);
 }
 
 .marco-catalog {
@@ -285,51 +275,109 @@
 }
 
 .marco-team {
-  padding-block-start: clamp(20px, 3vw, 36px);
+  padding-block: clamp(12px, 2vw, 24px) clamp(48px, 5vw, 72px);
   text-align: center;
 }
 
+.marco-team .wrap {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 2.25vw, 32px);
+}
+
 .marco-people {
-  --people-gap: 24px;
+  --people-gap: clamp(12px, 1.6vw, 20px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--people-gap);
-  max-inline-size: 56rem;
-  margin: 32px auto 0;
+  inline-size: min(100%, 56rem);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .marco-people li {
+  display: flex;
   flex: 0 0 calc((100% - 2 * var(--people-gap)) / 3);
   min-width: 0;
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  overflow-wrap: anywhere;
 }
 
-.marco-people h3 {
-  font-size: 1.125rem;
+.marco-member {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(10px, 1.25vw, 16px);
+  width: 100%;
+  min-width: 0;
+  padding: clamp(14px, 1.4vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--marco-card);
+  text-align: start;
+  text-decoration: none;
+}
+
+.marco-member-initials {
+  --grid-line: rgb(166 231 219 / 0.14);
+  display: grid;
+  place-items: center;
+  inline-size: max(clamp(44px, 3.5vw, 48px), 2em);
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background-color: var(--marco-deep);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-position: center;
+  background-size: 11px 11px;
+  color: var(--marco-accent);
+  font-size: 1rem;
   font-weight: 800;
 }
 
-.marco-people a,
+.marco-member-info {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.marco-member-info strong {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.marco-member-handle {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.marco-member .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--marco-deep);
+}
+
+.marco-member:is(:hover, :focus-visible) {
+  border-color: var(--petrol);
+}
+
+.marco-member:is(:hover, :focus-visible) .marco-member-handle {
+  color: var(--marco-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+
 .marco-footer-links a {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  color: var(--marco-deep);
   font-weight: 700;
   text-underline-offset: 0.19em;
-}
-
-.marco-people a {
-  gap: 6px;
-  font-size: 0.875rem;
-}
-
-.marco-footer-links a {
   gap: 8px;
   color: var(--marco-on-dark-muted);
   text-decoration: none;
@@ -342,11 +390,6 @@
 .marco-footer-links a:hover {
   color: var(--marco-accent);
   text-decoration: underline;
-}
-
-.marco-people a .icon {
-  width: 14px;
-  height: 14px;
 }
 
 .site-footer {
@@ -383,13 +426,17 @@
   }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 51rem) {
   .marco-people li {
     flex-basis: calc((100% - var(--people-gap)) / 2);
   }
 }
 
 @media (max-width: 32rem) {
+  .marco-people {
+    max-inline-size: 26rem;
+  }
+
   .marco-people li {
     flex-basis: 100%;
   }
